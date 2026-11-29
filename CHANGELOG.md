@@ -4,6 +4,22 @@ All notable changes to `phil/api-keys-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-11-29
+
+### Security
+
+- `GitHubSecretScanningController` read the whole body before it compared its length with `LeakReport::MAX_BYTES` and
+  checked its signature, so that a request without a valid signature could make it hold any body the front server
+  let through. It reads the stream to one byte past 1 MiB and no further, answers `413` beyond it, and verifies the
+  signature on the bytes received.
+
+### Changed
+
+- The development requirements take `twig/twig` 3.31.1 or later, which fixes the advisories of its sandbox published on
+  2026-11-24.
+- The development requirements take `phil/rate-limit-bundle` 0.2, and the documentation limits a controller with
+  Symfony's `#[RateLimit]`, which names that bundle's limiters.
+
 ## 0.2.0-alpha - 2026-11-24
 
 Instants are written and read in UTC, whatever the time zone of the process.
