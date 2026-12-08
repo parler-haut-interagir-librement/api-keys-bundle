@@ -1,8 +1,24 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/api-keys-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.3-alpha - 2026-12-08
+
+### Changed
+
+- The development requirements take `phil/url` 0.1.6-alpha, released beside this version; earlier versions are no longer
+  accepted.
+
+### Security
+
+- `GitHubSecretScanningController` reads a report with `RequestBody::read()` of phil/safe-http: a `Content-Length` that
+  declares more than `LeakReport::MAX_BYTES` is answered `413` before a byte is read and before the signature is
+  checked, where the body was read to one byte past the limit first; a body without a length, or longer than its length
+  says, is still read to one byte past it and no further. Requires `phil/safe-http` 0.3.0-alpha.
 
 ## 0.2.2-alpha - 2026-12-01
 
