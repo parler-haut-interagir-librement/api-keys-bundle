@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ccbc0a895d7fb81b459158f0b8d89046ad0cd45883597f762881f42595770e15 -->
+<!-- phil-dev source-sha256=53a36efee0a0b1aee6545614545af0456128b0526bb7c550d9352bd511b8230a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,13 @@ Tous les changements notables de `phil/api-keys-bundle` sont consignés dans ce 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.4-alpha - 2026-12-11
 
-La prochaine version est la 0.2.3-alpha.
+### Modifié
+
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+
+## 0.2.3-alpha - 2026-12-08
 
 ### Modifié
 
