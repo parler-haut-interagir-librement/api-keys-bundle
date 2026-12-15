@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=53a36efee0a0b1aee6545614545af0456128b0526bb7c550d9352bd511b8230a -->
+<!-- phil-dev source-sha256=8d6d721afea6431d85a7733a098bea2a99dc2b89b42679a0cdb1bf34e45b807d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/api-keys-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.5-alpha - 2026-12-15
+
+### Ajouté
+
+- `ScopeCatalogue::role()` et `ScopeCatalogue::ROLE_PREFIX` : le rôle d'une portée, que
+  `ApiTokenHandler::scopeRole()` donne désormais.
+
+### Sécurité
+
+- Deux noms de portée pouvaient donner le même rôle : `projects.write`, `projects:write`, `projects_write` et
+  `projects-write` donnent tous `ROLE_API_SCOPE_PROJECTS_WRITE`, de sorte qu'un jeton qui tenait l'une passait les
+  vérifications `is_granted()` de l'autre. La configuration et `ScopeCatalogue` refusent désormais deux noms de portée
+  du même rôle.
+- Exige `phil/safe-http` 0.5.0-alpha, publiée en même temps que cette version avec ses correctifs de sécurité
+  (identifiants gardés sur la première origine d'une redirection, résolution du nom bornée par le délai) ; les versions
+  antérieures ne sont plus acceptées.
 
 ## 0.2.4-alpha - 2026-12-11
 

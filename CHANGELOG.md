@@ -6,6 +6,21 @@ All notable changes to `phil/api-keys-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.5-alpha - 2026-12-15
+
+### Added
+
+- `ScopeCatalogue::role()` and `ScopeCatalogue::ROLE_PREFIX`: the role of a scope, which
+  `ApiTokenHandler::scopeRole()` now gives.
+
+### Security
+
+- Two scope names could give the same role: `projects.write`, `projects:write`, `projects_write` and `projects-write`
+  all give `ROLE_API_SCOPE_PROJECTS_WRITE`, so that a token holding one passed the `is_granted()` checks of the other.
+  The configuration and `ScopeCatalogue` now refuse two scope names of the same role.
+- Requires `phil/safe-http` 0.5.0-alpha, released beside this version with its security fixes (credentials kept on the
+  first origin across redirects, host lookup bounded by the timeout); earlier versions are no longer accepted.
+
 ## 0.2.4-alpha - 2026-12-11
 
 ### Changed
