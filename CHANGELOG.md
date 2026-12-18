@@ -6,6 +6,20 @@ All notable changes to `phil/api-keys-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.7-alpha - 2026-12-18
+
+### Changed
+
+- The development requirements accept `phil/url` 0.3, the minor version its main branch opens, as well as 0.2.
+
+### Security
+
+- Refuses `symfony/form`, `symfony/routing` and `symfony/validator` before 8.2.2 when installed: the package runs them
+  when the application has them, and the security releases of Symfony of 2026-12-16 fix the advisories on the earlier
+  versions, which are no longer accepted. The advisories fixed: `symfony/form` `CVE-2026-151734` and `CVE-2026-149616`;
+  `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` and `CVE-2026-149621`; `symfony/validator` `CVE-2026-151738`
+  (high).
+
 ## 0.2.6-alpha - 2026-12-16
 
 ### Changed

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1fd1a5ff22e3513158fb63a620a2ea6feb702bd378b72e91b4e8ed1d4298131c -->
+<!-- phil-dev source-sha256=425ea81bcf1686f6657e0800edad2a5f9fb874b6bed271dc3f36b0910fcc002b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/api-keys-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.7-alpha - 2026-12-18
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi
+  que 0.2.
+
+### Sécurité
+
+- Refuse `symfony/form`, `symfony/routing` et `symfony/validator` avant la 8.2.2 quand ils sont installés : le paquet
+  s'en sert à l'exécution quand l'application les a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et
+  `CVE-2026-149616` ; `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621` ; `symfony/validator`
+  `CVE-2026-151738` (élevé).
 
 ## 0.2.6-alpha - 2026-12-16
 

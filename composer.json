@@ -48,7 +48,7 @@
         "phil/api-contract-bundle": "^0.3@dev",
         "phil/ip-anonymizer": "^0.1@dev",
         "phil/rate-limit-bundle": "^0.2@dev || ^0.3@dev",
-        "phil/url": "^0.2@dev",
+        "phil/url": "^0.2@dev || ^0.3@dev",
         "phil/usage-meter-bundle": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
@@ -74,6 +74,11 @@
         "symfony/validator": "^8.2.2",
         "symfony/yaml": "^8.2",
         "twig/twig": "^3.31.1"
+    },
+    "conflict": {
+        "symfony/form": "<8.2.2",
+        "symfony/routing": "<8.2.2",
+        "symfony/validator": "<8.2.2"
     },
     "suggest": {
         "ext-intl": "For the labels that follow a count, ICU messages that the translator formats with it",
