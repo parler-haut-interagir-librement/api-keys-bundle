@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=425ea81bcf1686f6657e0800edad2a5f9fb874b6bed271dc3f36b0910fcc002b -->
+<!-- phil-dev source-sha256=35c456a4e8615b43155bf579d1a0dae48f5de606d3910bdbf7b32f9abab2a1b6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/api-keys-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/api-contract` 0.2, la version mineure qui sort avec lui, et aucune
+  plus ancienne.
+- Un test tient la liste des jetons à son nombre de requêtes, afin qu'aucune requête ne s'ajoute pour chaque ligne.
+  Les dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+- `ApiTokenRepository` a une nouvelle méthode, `replace()`, l'écriture conditionnelle d'un renouvellement : une
+  application qui a son propre stockage l'ajoute (voir [Points d'extension](doc/fr/extension-points.md)).
+- Un jeton renouvelé avec un délai de grâce plus long que ce qui lui reste à vivre expire une seconde plus tôt qu'il ne
+  l'aurait fait.
+
+### Corrigé
+
+- La durée de vie d'un jeton renouvelé et le délai de grâce de celui qu'il remplace durent le temps prévu autour d'un
+  changement d'heure, quand l'horloge est dans un fuseau qui en a un : l'écart était d'une heure.
+
+### Sécurité
+
+- Deux renouvellements d'un jeton au même moment ne donnent plus deux successeurs valides. Le renouvellement met fin au
+  jeton par une seule écriture conditionnelle et enregistre le successeur dans la même transaction ; celui qui arrive
+  en second lève `InvalidTokenValue` et ne donne rien. Un renouvellement qui échoue à mi-chemin ne laisse plus les deux
+  jetons valides.
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.7-alpha - 2026-12-18
 
