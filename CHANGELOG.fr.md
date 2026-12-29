@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ede505262726fbf07ba5e34e9e295b84586a002d9dcd9f89943482c3423c1aba -->
+<!-- phil-dev source-sha256=389f5952eb2b732749cb267b9de3d6176a7928eacf3a2abd55a977a0e3d5c609 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/api-keys-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [De 0.4 à 0.5](doc/fr/upgrading.md#de-04-à-05). Sur
+PostgreSQL, il n'y a rien à exécuter.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/rate-limit-bundle` à partir de la 0.3.3, sa dernière version de
+  sécurité, et aucune plus ancienne.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, les jetons d'`Ann` ne sont plus listés pour `ann`, avec leurs noms, leurs portées et leur
+  dernier usage : `owner` ne fixait aucune collation, si bien qu'elle ignorait la casse et les accents.
+  `BinaryKeysListener` lui donne `utf8mb4_bin`. Le stockage compare aussi la longueur du propriétaire, car cette
+  collation ignore les espaces finales.
+
+### Corrigé
+
+- Sur un site qui connecte ses membres par adresse courriel sans nommer de `current_member`, créer un jeton sur la page
+  des membres donnait une erreur 500. La page dit maintenant que le site ne peut pas le créer, avec le code `422`, et la
+  raison est inscrite au journal comme une erreur. Un gabarit à vous lit `unavailable` : voir
+  [Mise à niveau](doc/fr/upgrading.md). Le bundle exige maintenant `psr/log`.
 
 ## 0.4.0-alpha - 2026-12-26
 
