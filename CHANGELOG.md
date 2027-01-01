@@ -6,6 +6,33 @@ All notable changes to `phil/api-keys-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.6.0-alpha - 2027-01-01
+
+**When upgrading:** if the application registered an exporter or an eraser of its own under the module name `api_keys`,
+remove it: phil/privacy-bundle refuses two modules of one name.
+
+### Security
+
+- With `phil/privacy-bundle` 0.6.4 or later, the tokens of a member are part of their access and erasure requests; they
+  were missing from both, and an erasure reported done left their names, their last address and tokens that still opened
+  the API. The erasure deletes them. See [Personal data](doc/tokens.md#personal-data).
+
+### Added
+
+- The port `OwnerTokens`, which reads and deletes every token of an owner; both stores of the bundle implement it.
+- `ScopeVoter` gives the reason of its vote, which the profiler shows: the scope that is missing, or a request that no
+  API token authenticates.
+
+### Fixed
+
+- On the members' page, two tokens of the same name no longer have the same "Revoke" button for a screen reader: it also
+  reads the creation date and the identifier. A copy of `_tokens.html.twig` takes the new text of the button.
+
+### Changed
+
+- The development requirements accept `phil/api-contract-bundle` 0.4, the minor version its main branch opens, as well
+  as 0.3.
+
 ## 0.5.0-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which

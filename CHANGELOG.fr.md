@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=389f5952eb2b732749cb267b9de3d6176a7928eacf3a2abd55a977a0e3d5c609 -->
+<!-- phil-dev source-sha256=c3773fc56d7dd2877cc87ef8ca1a8d37786fc4ae21d99d47c5aded2a17d253e2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,35 @@
 Tous les changements notables de `phil/api-keys-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2027-01-01
+
+**À la mise à niveau :** si l'application avait enregistré son propre exportateur ou effaceur sous le nom de module
+`api_keys`, retirez-le : phil/privacy-bundle refuse deux modules du même nom.
+
+### Sécurité
+
+- Avec `phil/privacy-bundle` 0.6.4 ou plus récent, les jetons d'un membre font partie de ses demandes d'accès et
+  d'effacement ; ils manquaient aux deux, et un effacement déclaré fait laissait leurs noms, leur dernière adresse et
+  des jetons qui ouvraient encore l'API. L'effacement les supprime. Voir [Données
+  personnelles](doc/fr/tokens.md#données-personnelles).
+
+### Ajouté
+
+- Le port `OwnerTokens`, qui lit et supprime tous les jetons d'un propriétaire ; les deux stockages du bundle
+  l'implémentent.
+- `ScopeVoter` donne la raison de son vote, que montre le profileur : la portée qui manque, ou une requête qu'aucun jeton
+  d'API n'authentifie.
+
+### Corrigé
+
+- Sur la page des membres, deux jetons de même nom n'ont plus le même bouton « Révoquer » pour un lecteur d'écran : il
+  lit aussi la date de création et l'identifiant. Une copie de `_tokens.html.twig` reprend le nouveau texte du bouton.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/api-contract-bundle` 0.4, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.3.
 
 ## 0.5.0-alpha - 2026-12-29
 
